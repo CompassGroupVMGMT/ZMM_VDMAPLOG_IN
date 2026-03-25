@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form"
+	xmlns:f="sap.ui.layout.form" xmlns:sap.me="sap.me" xmlns:sap.ui.layout="sap.ui.layout" xmlns="sap.m" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:c="sap.suite.ui.microchart"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds" xmlns:rte="sap.ui.richtexteditor"
+	xmlns:commons="sap.ui.commons" xmlns:layout="sap.ui.layout">
+	<Popover title="{i18n>vdmreport.lblVisibleRows}" placement="Left" contentWidth="20%" showHeader="false">
+		<VBox class="sapUiSmallMargin">
+			<items>
+				<Label text="{i18n>vdmreport.lblVisibleRows}" design="Standard" width="100%"></Label>	
+				<Input placeholder="fixed row count" tooltip="fixed row count" value="{viewModel>/fixedRows}" type="Number"></Input>
+				<Button text="{i18n>vdmreport.lblButtonUpdate}" type="Emphasized" press="_onUpdateTableRows" width="100%"></Button>
+			</items>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

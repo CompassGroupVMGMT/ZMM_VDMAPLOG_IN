@@ -1,0 +1,25 @@
+<mvc:View controllerName="ZMM_VENDORAPP_IN_REP.controller.Overview" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:v="sap.ui.comp.variants"
+	xmlns:form="sap.ui.layout.form" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:table="sap.ui.table">
+	<App>
+		<pages>
+			<Page title="{i18n>title}">
+				<content>
+					<core:Fragment fragmentName="ZMM_VENDORAPP_IN_REP.view.fragments.dataFilters" type="XML"/>
+					<core:Fragment fragmentName="ZMM_VENDORAPP_IN_REP.view.fragments.approvalLogTable" type="XML"/>
+				</content>
+				<footer>
+					<OverflowToolbar
+						visible="true">
+						<ToolbarSpacer/>
+						<Button type="Emphasized" text="{i18n>vdmreport.lblDownloadReport}" press="_onDownloadReport" enabled="{viewModel>/dataLoaded}"
+							visible="true"/>
+						<Button type="Emphasized" text="{i18n>vdmreport.lblViewDetails}" press="_onViewDetails" enabled="{viewModel>/dataLoaded}"
+							visible="true"/>
+					</OverflowToolbar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

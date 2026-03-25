@@ -1,0 +1,21 @@
+/* Enter your custom styles here */
+.myCustomFilterBar1{
+	background-color: transparent !important;
+	border-bottom: 1px solid #FFFFFF !important;
+}
+
+.sapMInputBaseDisabled .sapMInputBaseDisabledInner .sapMInputBaseInner{
+	background: #7e7b7b !important;
+}
+
+.sapMBtn.sapUiCompFilterBarPaddingRightBtn{
+	/*visibility:hidden !important;*/
+	/*// commented by Shruti after upgrade */
+}
+
+.myCustomDropdown .sapMInputValHelp .sapUiIcon::before{
+	content:'\e1ef' !important;
+}
+.myCustomDropdown .sapMInputBaseIconContainer .sapUiIcon::before{
+	content:'\e1ef' !important;
+}

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<QuickView placement="Left">
+		<QuickViewPage header="{i18n>vdmreport.lblWorkflowDetails}" 
+					   icon="sap-icon://account" 
+					   title="{workflowModel>/workflowText}" 
+					   titleUrl="{titleUrl}"
+					   description="{workflowModel>/runtimeStatusText} {workflowModel>/lastChangedOnDisplay}"
+			>
+			<!--<QuickViewGroup heading="Approved On - {workflowModel>/lastChangedOn}" class="myCustomClass" visible="{workflowModel>/isLastChangeVisible}">-->
+			<!--</QuickViewGroup>-->
+			<QuickViewGroup heading="{i18n>vdmreport.lblProcessors}" elements="{processorsModel>/}" visible="{= ${processorsModel>/}.length > 0}" class="myCustomClass">
+				<QuickViewGroupElement label="{processorsModel>label}" value="{processorsModel>userNameDescription}"></QuickViewGroupElement>
+			</QuickViewGroup>
+			
+			<QuickViewGroup heading="{i18n>vdmreport.lblRecipients}" elements="{receipientsModel>/}" visible="{= ${receipientsModel>/}.length > 0}" class="myTitle">
+				<QuickViewGroupElement label="{i18n>vdmreport.lblApprover}" value="{receipientsModel>userNameDescription}"></QuickViewGroupElement>
+			</QuickViewGroup>
+		</QuickViewPage>
+	</QuickView>
+</core:FragmentDefinition>

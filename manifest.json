@@ -1,0 +1,146 @@
+{
+	"_version": "1.7.0",
+	"sap.app": {
+		"id": "ZMM_VENDORAPP_IN_REP",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "ui5template.basicSAPUI5ApplicationProject",
+			"version": "1.40.12"
+		}
+	},
+	"sap.ui": {
+		"config": {
+			"fullWidth": true
+		},
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_belize"
+		]
+	},
+	"sap.ui5": {
+		"config": {
+			"fullWidth": true
+		},
+		"rootView": {
+			"viewName": "ZMM_VENDORAPP_IN_REP.view.App",
+			"type": "XML",
+			"id": "App"
+		},
+		"dependencies": {
+			"minUI5Version": "1.30.0",
+			"libs": {
+				"sap.collaboration": {},
+				"sap.m": {},
+				"sap.ui.comp": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.ushell": {},
+				"sap.uxap": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "ZMM_VENDORAPP_IN_REP.i18n.i18n"
+				}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			],
+			"js": [
+				{
+					"uri": "libs/xlsx.js"
+				},
+				{
+					"uri": "libs/Blob.js"
+				},
+				{
+					"uri": "libs/jszip.js"
+				},
+				{
+					"uri": "libs/lodash.js"
+				},
+				{
+					"uri": "libs/moment.js"
+				},
+				{
+					"uri": "libs/FileSaver.js"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "ZMM_VENDORAPP_IN_REP.view",
+				"clearTarget": true,
+				"targetAggregation": "pages"
+			},
+			"targets": {
+				"Overview": {
+					"controlAggregation": "pages",
+					"viewName": "Overview",
+					"viewId": "Overview",
+					"viewLevel": 1,
+					"transition": "slide"
+				},
+				"displayDetails": {
+					"controlAggregation": "pages",
+					"viewName": "displayDetails",
+					"viewId": "displayDetails",
+					"viewLevel": 2,
+					"transition": "slide"
+				}
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "Overview",
+					"viewId": "Overview",
+					"view": "Overview",
+					"targetControl": "myApp"
+				},
+				{
+					"pattern": "displayDetails/{catalogHash}",
+					"name": "displayDetails",
+					"viewId": "displayDetails",
+					"view": "displayDetails",
+					"targetControl": "myApp"
+				}
+			]
+		}
+	},
+	"sap.platform.abap": {
+		"uri": "/sap/bc/ui5_ui5/sap/zmm_vdmaplog_in",
+		"_version": "1.1.0"
+	}
+}

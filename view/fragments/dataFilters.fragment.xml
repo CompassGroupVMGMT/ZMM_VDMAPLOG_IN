@@ -1,0 +1,90 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form"
+	xmlns:sap.me="sap.me" xmlns:sap.ui.layout="sap.ui.layout" xmlns="sap.m" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:c="sap.suite.ui.microchart"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds" xmlns:rte="sap.ui.richtexteditor"
+	xmlns:commons="sap.ui.commons" xmlns:fb="sap.ui.comp.filterbar" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:v="sap.ui.comp.variants" xmlns:custom="ZMM_VENDORAPP_IN_REP.controls">
+	<!--<v:VariantManagement select="_onVariantSelect" save="_onVariantSave" enabled="true" manage="onManage" showExecuteOnSelection="true"-->
+	<!--	showShare="false" >-->
+	<!--	<v:variantItems>-->
+	<!--		<v:VariantItem text="{VAR_NAME}" key="{VAR_KEY}"></v:VariantItem>-->
+	<!--	</v:variantItems>-->
+	<!--</v:VariantManagement>-->
+	<fb:FilterBar reset="onReset" search="_onSearchData" showRestoreButton="false" showClearButton="true" clear="_onClearFilters"
+		cancel="_onCancelFilter" filterBarExpanded="true" showFilterConfiguration="false" advancedMode="false" width="100%"
+		class="myCustomFilterBar1" defaultSpan="XL12 L12 M12 S12">
+		<fb:filterGroupItems>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A1" label="{i18n>vdmreport.lblCatalogNumber}"
+				labelTooltip="{i18n>vdmreport.lblCatalogNumber}" partOfCurrentVariant="true" visibleInFilterBar="true" class="myFilterItem">
+				<fb:control>
+					<Input type="Number" value="{filterViewModel>/catalogNumber}"></Input>
+				</fb:control>
+			</fb:FilterGroupItem>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A2" label="{i18n>vdmreport.lblL4}" labelTooltip="{i18n>vdmreport.lblL4}"
+				partOfCurrentVariant="true" visibleInFilterBar="true" mandatory="true">
+				<fb:control>
+					<HBox width="100%">
+						<items>
+							<custom:SecondaryMultiComboBox items="{level4Model>/}" selectedKeys="{filterViewModel>/level4Code}" showSecondaryValues="true" width="10rem"
+								wrapping="true" selectionChange="_onLevel4Change">
+								<core:ListItem text="{level4Model>description}" key="{level4Model>code}" additionalText="{level4Model>code}"/>
+							</custom:SecondaryMultiComboBox>
+							<CheckBox selected="{filterViewModel>/level4All}" select="_onL4SelectAll" tooltip="{i18n>vdmreport.lblSelectAll}"></CheckBox>
+						</items>
+					</HBox>
+				</fb:control>
+			</fb:FilterGroupItem>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A3" label="{i18n>vdmreport.lblApproverLevel}"
+				labelTooltip="{i18n>vdmreport.lblApproverLevel}" partOfCurrentVariant="true" visibleInFilterBar="true" mandatory="true">
+				<fb:control>
+					<HBox width="100%">
+						<items>
+							<custom:SecondaryMultiComboBox items="{approverLevelModel>/}" selectedKeys="{filterViewModel>/approverLevelCode}" showSecondaryValues="true"
+								width="10rem" wrapping="true">
+								<core:ListItem text="{approverLevelModel>description}" key="{approverLevelModel>code}" additionalText="{level4Model>code}"/>
+							</custom:SecondaryMultiComboBox>
+							<CheckBox selected="{filterViewModel>/approverLevelAll}" select="_onApproverLevelSelectAll" tooltip="{i18n>vdmreport.lblSelectAll}"></CheckBox>
+						</items>
+					</HBox>
+				</fb:control>
+			</fb:FilterGroupItem>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A4" label="{i18n>vdmreport.lblStatus}" labelTooltip="{i18n>vdmreport.lblStatus}"
+				partOfCurrentVariant="true" visibleInFilterBar="true" mandatory="true">
+				<fb:control>
+					<HBox width="100%">
+						<items>
+							<custom:SecondaryMultiComboBox items="{approvalStatusModel>/}" selectedKeys="{filterViewModel>/approvalStatusCodes}"
+								showSecondaryValues="true" width="10rem" wrapping="true">
+								<core:ListItem text="{approvalStatusModel>description}" key="{approvalStatusModel>code}" additionalText="{level4Model>code}"/>
+							</custom:SecondaryMultiComboBox>
+							<CheckBox selected="{filterViewModel>/approvalStatusAll}" select="_onApprovalStatusSelectAll" tooltip="{i18n>vdmreport.lblSelectAll}"></CheckBox>
+						</items>
+					</HBox>
+				</fb:control>
+			</fb:FilterGroupItem>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A5" label="{i18n>vdmreport.lblPossibleApprovers}"
+				labelTooltip="{i18n>vdmreport.lblPossibleApprovers}" partOfCurrentVariant="true" visibleInFilterBar="true">
+				<fb:control>
+					<HBox width="100%">
+						<items>
+							<ComboBox items="{possibleApproverModel>/}" selectedKey="{filterViewModel>/possibleApproverCodes}" showSecondaryValues="true" width="10rem"
+								wrapping="true" enabled="{viewModel>/enablePossibleApprover}">
+								<core:ListItem text="{possibleApproverModel>description}" key="{possibleApproverModel>code}" additionalText="{possibleApproverModel>code}"/>
+							</ComboBox>
+							<!--<CheckBox selected="{filterViewModel>/possibleApproversAll}" select="_onPossibleApproversSelectAll" tooltip="{i18n>vdmreport.lblSelectAll}"-->
+							<!--enabled="{viewModel>/enablePossibleApprover}"></CheckBox>-->
+						</items>
+					</HBox>
+				</fb:control>
+			</fb:FilterGroupItem>
+			<fb:FilterGroupItem groupName="__$INTERNAL$" name="A6" label="{i18n>vdmreport.lblCreationDate}" labelTooltip="{i18n>vdmreport.lblCreationDate}"
+				partOfCurrentVariant="true" visibleInFilterBar="true" mandatory="false">
+				<fb:control>
+					<DateRangeSelection displayFormat="dd.MM.yyyy" from="{filterViewModel>/creationFromDate}"
+					to="{filterViewModel>/creationToDate}" change="_onDateRangeChange">
+					</DateRangeSelection>
+				</fb:control>
+			</fb:FilterGroupItem>
+		</fb:filterGroupItems>
+	</fb:FilterBar>
+</core:FragmentDefinition>

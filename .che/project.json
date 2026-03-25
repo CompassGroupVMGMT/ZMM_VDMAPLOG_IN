@@ -1,0 +1,1 @@
+{"type":"sap.web","builders":{"configs":{}},"runners":{"configs":{}},"attributes":{"sap.watt.common.setting":["{\"deploy\":{\"destination\":\"DEVCL120_SS\",\"name\":\"ZMM_VDMAPLOG_IN\"}}"]},"mixinTypes":[]}

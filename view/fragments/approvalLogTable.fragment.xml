@@ -1,0 +1,129 @@
+<core:FragmentDefinition xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form"
+	xmlns:f="sap.ui.layout.form" xmlns:sap.me="sap.me" xmlns:sap.ui.layout="sap.ui.layout" xmlns="sap.m" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:c="sap.suite.ui.microchart"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:vizFeeds="sap.viz.ui5.controls.common.feeds" xmlns:rte="sap.ui.richtexteditor"
+	xmlns:commons="sap.ui.commons" xmlns:layout="sap.ui.layout" xmlns:table="sap.ui.table">
+	<table:Table selectionMode="MultiToggle" id="idMainTable" visible="{viewModel>/tableHeaderVisible}" showColumnVisibilityMenu="true"
+		busy="{viewModel>/tableCreationBusy}" rows="{approverLogModel>/}" visibleRowCount="{viewModel>/fixedRows}" rowSelectionChange="_onRowSelected"
+		enableSelectAll="true" class="sapUiSmallMarginBeginEnd">
+		<table:extension>
+			<OverflowToolbar class="Clear">
+				<Title text="{i18n>vdmreport.lblItems} {i18n>vdmreport.lblopenRoundBracket} {viewModel>/approvalLogCount} {i18n>vdmreport.lblcloseRoundBracket}"
+					titleStyle="Auto" width="auto" textAlign="Begin" visible="false" wrapping="false"/>
+				<ToolbarSpacer width=""/>
+				<OverflowToolbarButton tooltip="Change Visible Rows" type="Emphasized" text="{i18n>vdmreport.lblButtonSettings}"
+					icon="sap-icon://action-settings" press="_onTableSettings"/>
+			</OverflowToolbar>
+		</table:extension>
+		<table:columns>
+			<table:Column width="8rem">
+				<Label text="{i18n>vdmreport.lblCatalogID}" design="Bold"/>
+				<table:template>
+					<Text text="{approverLogModel>catalogId}"/>
+				</table:template>
+			</table:Column>
+			<!--<table:Column width="8rem">-->
+			<!--	<Label text="{i18n>vdmreport.lblCatalogStatus}" design="Bold"/>-->
+			<!--	<table:template>-->
+			<!--		<Text text="{approverLogModel>catalogStatusText}"/>-->
+			<!--	</table:template>-->
+			<!--</table:Column>-->
+			<table:Column width="10rem">
+				<Label text="{i18n>vdmreport.lblL4}" design="Bold"/>
+				<table:template>
+					<Text text="{approverLogModel>level4Description}"/>
+				</table:template>
+			</table:Column>
+			<table:Column width="8rem">
+				<Label text="{i18n>vdmreport.lblCreationDate}" design="Bold"/>
+				<table:template>
+					<Text text="{approverLogModel>creationDate}"/>
+				</table:template>
+			</table:Column>
+			<table:Column width="8rem">
+				<Label text="{i18n>vdmreport.lblCreationTime}" design="Bold"/>
+				<table:template>
+					<Text text="{approverLogModel>creationTime}"/>
+				</table:template>
+			</table:Column>
+			<table:Column width="8rem" visible="false">
+				<Label text="{i18n>vdmreport.lblCreatedBy}" design="Bold"/>
+				<table:template>
+					<Text text="{approverLogModel>createdBy}"/>
+				</table:template>
+			</table:Column>
+			
+			
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblApprovalStatusL1}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>level01Status}" press="_onShowWFStatus" enabled="{approverLogModel>level01StatusActive}"></Link>
+				</table:template>
+			</table:Column>
+			
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblApprovalStatusL2}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>level02Status}" press="_onShowWFStatus" enabled="{approverLogModel>level02StatusActive}"></Link>
+				</table:template>
+			</table:Column>
+			
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblApprovalStatusL3}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>level03Status}" press="_onShowWFStatus" enabled="{approverLogModel>level03StatusActive}"></Link>
+				</table:template>
+			</table:Column>
+			
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblApprovalStatusL4}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>level04Status}" press="_onShowWFStatus" enabled="{approverLogModel>level04StatusActive}"></Link>
+				</table:template>
+			</table:Column>
+			
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblApprovalStatusL5}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>level05Status}" press="_onShowWFStatus" enabled="{approverLogModel>level05StatusActive}"></Link>
+				</table:template>
+			</table:Column>	
+			<!--BOC by Shivam	-->
+			<table:Column width="16rem">
+				<Label text="{i18n>vdmreport.lblCatalogStatus}" design="Bold"/>
+				<table:template>
+					<Link text="{approverLogModel>finalStatus}"  enabled="{approverLogModel>level05StatusActive}"></Link>
+				</table:template>	
+			</table:Column>
+			<!--EOC by Shivam-->
+			
+			
+			
+			<!--<table:Column width="8rem">-->
+			<!--	<Label text="{i18n>vdmreport.lblApproverLevel}" design="Bold"/>-->
+			<!--	<table:template>-->
+			<!--		<Text text="{approverLogModel>approverLevel}"/>-->
+			<!--	</table:template>-->
+			<!--</table:Column>-->
+			<!--<table:Column width="8rem">-->
+			<!--	<Label text="{i18n>vdmreport.lblApprovedBy}" design="Bold"/>-->
+			<!--	<table:template>-->
+			<!--		<Text text="{approverLogModel>approvedBy}"/>-->
+			<!--	</table:template>-->
+			<!--</table:Column>-->
+			<!--<table:Column width="16rem">-->
+			<!--	<Label text="{i18n>vdmreport.lblApproverComments}" design="Bold"/>-->
+			<!--	<table:template>-->
+			<!--		<Text text="{approverLogModel>approvalComments}"/>-->
+			<!--	</table:template>-->
+			<!--</table:Column>-->
+			<!--<table:Column width="16rem">-->
+			<!--	<Label text="{i18n>vdmreport.lblPossibleApprovers}" design="Bold"/>-->
+			<!--	<table:template>-->
+			<!--		<Text text="{approverLogModel>possibleApprovers}"/>-->
+			<!--	</table:template>-->
+			<!--</table:Column>-->
+			
+		</table:columns>
+	</table:Table>
+</core:FragmentDefinition>

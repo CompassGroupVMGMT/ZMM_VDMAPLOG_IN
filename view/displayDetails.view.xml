@@ -1,0 +1,29 @@
+<mvc:View controllerName="ZMM_VENDORAPP_IN_REP.controller.displayDetails" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:form="sap.ui.layout.form" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:table="sap.ui.table">
+	<App>
+		<pages>
+			<Page showHeader="true" title="{i18n>vdmreport.lblCatalogHeaderDetails}" showFooter="false" showNavButton="true" floatingFooter="true"
+				navButtonPress="onNavBack">
+				<content>
+					<table:Table id="categoryItemTable" selectionMode="None" visible="{viewModel>/tableHeaderVisible}" showColumnVisibilityMenu="true"
+						busy="{createCatalogViewModel>/tableCreationBusy}"  class="sapUiSmallMarginBeginEnd">
+						<table:extension>
+							<OverflowToolbar class="Clear">
+								<Title
+									text="{i18n>vdmreport.lblItems} {i18n>vdmreport.lblopenRoundBracket} {createCatalogViewModel>/totalItems} {i18n>vdmreport.lblcloseRoundBracket}"
+									titleStyle="Auto" width="auto" textAlign="Begin" visible="true" wrapping="false"/>
+								<ToolbarSpacer width=""/>
+								<SearchField width="70%" liveChange="_onSearchTable"></SearchField>
+								<OverflowToolbarButton tooltip="Export To Excel" type="Emphasized" text="Export to Excel" icon="sap-icon://excel-attachment"
+									press="_onDownloadExcel"/>
+								<OverflowToolbarButton tooltip="Change Visible Rows" type="Emphasized" text="{i18n>lblButtonSettings}" icon="sap-icon://action-settings"
+									press="_onTableSettings"/>
+							</OverflowToolbar>
+						</table:extension>
+					</table:Table>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
