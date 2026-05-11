@@ -1028,6 +1028,12 @@ sap.ui.define([
 						obj.region = obj.Region;
 						obj.tolerance = obj.Tolorence;
 						obj.safetyStock = obj.Safety_stock;
+						
+						obj.Created_Date_01 = obj.Created_Date_01 === "" || obj.Created_Date_01 === null ? "" : moment(moment(obj.Created_Date_01)._d).format(that.getConstants("dateFormat"));
+						obj.Created_Date_02 =  obj.Created_Date_02 === "" || obj.Created_Date_02 === null ? "" : moment(moment(obj.Created_Date_02)._d).format(that.getConstants("dateFormat"));
+						obj.Created_Date_03 =  obj.Created_Date_03 === "" || obj.Created_Date_03 === null ? "" : moment(moment(obj.Created_Date_03)._d).format(that.getConstants("dateFormat"));
+						obj.Created_Date_04 = obj.Created_Date_04 === "" || obj.Created_Date_04 === null ? "" :  moment(moment(obj.Created_Date_04)._d).format(that.getConstants("dateFormat"));
+						obj.Created_Date_05 =  obj.Created_Date_05 === "" || obj.Created_Date_05 === null ? "" : moment(moment(obj.Created_Date_05)._d).format(that.getConstants("dateFormat"));
 
 						obj.temperaturCondition = obj.Temperature_conditions;
 

@@ -1254,8 +1254,22 @@ ZMM_VENDORAPP_IN_REP.util.DataHelper = (function() {
 					'length': 0
 				});
 				_arr.push({
+					'key': 'Created_Date_01',
+					'value':'lblActionDate1',
+					'isi18n': true,
+					'type': 'S',
+					'length': 0
+				});
+				_arr.push({
 					'key': 'headerComments02',
 					'value':'vdmreport.lblApproverHeaderCommentsL2',
+					'isi18n': true,
+					'type': 'S',
+					'length': 0
+				});
+				_arr.push({
+					'key': 'Created_Date_02',
+					'value':'lblActionDate2',
 					'isi18n': true,
 					'type': 'S',
 					'length': 0
@@ -1268,6 +1282,13 @@ ZMM_VENDORAPP_IN_REP.util.DataHelper = (function() {
 					'length': 0
 				});
 				_arr.push({
+					'key': 'Created_Date_03',
+					'value':'lblActionDate3',
+					'isi18n': true,
+					'type': 'S',
+					'length': 0
+				});
+				_arr.push({
 					'key': 'headerComments04',
 					'value':'vdmreport.lblApproverHeaderCommentsL4',
 					'isi18n': true,
@@ -1275,8 +1296,22 @@ ZMM_VENDORAPP_IN_REP.util.DataHelper = (function() {
 					'length': 0
 				});
 				_arr.push({
+					'key': 'Created_Date_04',
+					'value':'lblActionDate4',
+					'isi18n': true,
+					'type': 'S',
+					'length': 0
+				});
+				_arr.push({
 					'key': 'headerComments05',
 					'value':'vdmreport.lblApproverHeaderCommentsL5',
+					'isi18n': true,
+					'type': 'S',
+					'length': 0
+				});
+				_arr.push({
+					'key': 'Created_Date_05',
+					'value':'lblActionDate5',
 					'isi18n': true,
 					'type': 'S',
 					'length': 0
